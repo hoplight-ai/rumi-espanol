@@ -1,0 +1,18 @@
+{
+  "name": "rumi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Spanish app for a young child who cannot read yet. One self-contained HTML file.",
+  "license": "MIT",
+  "scripts": {
+    "check": "node scripts/ci-check.mjs",
+    "leak:check": "node scripts/leak-check.mjs",
+    "test:rumi": "node scripts/rumi-unit-test.mjs",
+    "rumi:strings": "node scripts/rumi-strings.mjs",
+    "rumi:audio": "node scripts/rumi-audio.mjs",
+    "rumi:cues": "node scripts/rumi-cues.mjs",
+    "rumi:bakeoff": "node scripts/rumi-bakeoff.mjs",
+    "rumi:embed": "node scripts/rumi-audio.mjs --map && node scripts/rumi-cues.mjs --map && node scripts/rumi-embed.mjs"
+  }
+}
