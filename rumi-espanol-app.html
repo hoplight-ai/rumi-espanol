@@ -377,12 +377,12 @@
   <div class="sheet">
     <div class="block">
       <h3>Who is learning?</h3>
-      <p>The name appears on screen so she can read along or copy it, but Rumi stays silent on it — a synthetic voice mangles it and teaches the wrong sound.</p>
+      <p>The name appears on screen so the learner can read along or copy it, but Rumi stays silent on it — a synthetic voice mangles it and teaches the wrong sound.</p>
       <label for="kidName">Name</label>
       <input id="kidName" type="text" autocomplete="off" spellcheck="false">
       <label for="kidAge">Age</label>
       <select id="kidAge"></select>
-      <label for="gender">Talks about herself as</label>
+      <label for="gender">Talks about themself as</label>
       <select id="gender">
         <option value="f">girl · contenta, cansada</option>
         <option value="m">boy · contento, cansado</option>
@@ -722,7 +722,7 @@ const MODULES = [
 ];
 
 /* ================= state ================= */
-const DEF = {name:"", age:5, gender:"f", speed:"walk", stars:{}};
+const DEF = {name:"", age:6, gender:"f", speed:"walk", stars:{}};
 let S = load();
 
 function load(){
@@ -969,7 +969,7 @@ const GROUP_ICON = {"Every day":"🗓️", "Places":"📍", "Words & letters":"�
 const grid = document.getElementById("grid");
 function renderHome(){
   document.getElementById("homeSub").textContent =
-    "para " + (S.name || "ti") + " · " + S.age + " años";
+    S.name ? "para " + S.name + " · " + S.age + " años" : "para ti";
   grid.innerHTML = "";
   let lastGroup = null;
   MODULES.forEach(m => {
@@ -1539,7 +1539,7 @@ function buildSettings(){
 }
 document.getElementById("saveKid").onclick = () => {
   S.name = document.getElementById("kidName").value.trim() || "…";
-  S.age = parseInt(document.getElementById("kidAge").value, 10) || 5;
+  S.age = parseInt(document.getElementById("kidAge").value, 10) || 6;
   S.gender = document.getElementById("gender").value;
   save();
   buildPhrasebook();
