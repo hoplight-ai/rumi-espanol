@@ -21,8 +21,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // The default settings the app ships with (DEF in rumi-espanol-app.html). {AGE} is spoken as a word
-// via AGEWORD, and one age is all we pre-generate — any other age misses the map and
-// falls back to speechSynthesis, which is why the fallback path is kept intact.
+// via AGEWORD. The generator records the default age only, and this copy ships without that
+// clip, so every age falls back to speechSynthesis until the audio is generated again.
 export const AGE_WORD = 'diez';
 
 // Strings the app speaks that live in code, not in MODULES. Found by grepping every
@@ -71,7 +71,7 @@ export function readModules(html) {
  * Expand one template into every form the app can actually speak.
  * {A} is the gender ending — both `a` and `o`, because the settings screen offers both.
  * {E} is always `e` (triste is invariable; the app's own fill() says so).
- * {AGE} is the age WORD, and only the default is pre-generated.
+ * {AGE} is the age WORD, and only the default is ever generated.
  * {NAME} is removed: the app deliberately never voices the child's name, and after the
  * RUMI1 privacy fix the default name is empty anyway.
  */

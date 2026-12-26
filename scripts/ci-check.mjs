@@ -301,7 +301,8 @@ if (existsSync(BAKEOFF)) {
 // 9b. NOTHING HERE SAYS HOW OLD ANY REAL CHILD IS. The age is a setting a family fills in on its
 //     own device. The page starts at the top of the picker's own range, which describes nobody and
 //     holds nothing back; the header shows no number until a name is saved; and no file states an
-//     age for the person using the app. Prints file names only, never the words.
+//     age for the person using the app. Prints file names only, never the words. It reads
+//     English text, not pictures: look at the preview card by eye whenever it changes.
 // ---------------------------------------------------------------------------
 {
   const top = html.match(/for\(let i = \d+; i <= (\d+); i\+\+\)/)?.[1];
@@ -315,12 +316,13 @@ if (existsSync(BAKEOFF)) {
   else bad('the header ships with no number in it', 'the static homeSub line carries one, or is missing');
 
   const n = '(?:\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)';
-  const stated = new RegExp(`\\b${n}[\\s#/*-]+years?[\\s#/*-]+old\\b|\\b(?:user|child|learner|this is for) is ${n}\\b(?! identical)`, 'i');
+  const who = '(?:user|child|kid|girl|boy|daughter|son|learner|listener|this is for)';
+  const stated = new RegExp(`\\b${n}[\\s#/*-]+years?[\\s#/*-]+old\\b|\\b${who}[\\s#/*]+is[\\s#/*]+${n}\\b(?! identical)|\\baged ${n}\\b`, 'i');
   const files = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n')
     .filter((f) => /\.(?:mjs|js|py|md|html|json|yml)$/.test(f) && existsSync(f));
   const said = files.filter((f) => stated.test(readFileSync(f, 'utf8')));
-  if (files.length && said.length === 0) ok(`no file states an age for the person using the app (${files.length} read)`);
-  else bad('no file states an age for the person using the app', said.join(', ') || 'no files were read');
+  if (files.length && said.length === 0) ok(`no text file states an age for the person using the app (${files.length} read)`);
+  else bad('no text file states an age for the person using the app', said.join(', ') || 'no files were read');
 }
 
 // ---------------------------------------------------------------------------
