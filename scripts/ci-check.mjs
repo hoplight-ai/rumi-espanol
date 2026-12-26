@@ -9,7 +9,7 @@
 // THE FAILURE THIS GATE IS ACTUALLY FOR, and it is not the syntax one. Two of the three inline
 // script blocks are 5.9 MB and 1.1 MB of base64-encoded mp3 held in JavaScript object literals.
 // A truncated or half-pasted blob still parses, still renders, still shows every button, and
-// plays SILENCE. The user is five years old and speaks to the app instead of reporting bugs, so
+// plays SILENCE. The user is a young child and speaks to the app instead of reporting bugs, so
 // a silent clip is a defect that reports itself to nobody. Assertions 4 and 5 are the ones that
 // catch it and they are worth more than the rest put together.
 //
@@ -295,6 +295,32 @@ if (existsSync(BAKEOFF)) {
   }
 } else {
   bad(`asset present: ${BAKEOFF}`, 'the voice bakeoff page is missing. It moved here with Rumi on 2026-08-21 and Whit holds its URL; if it was deliberately retired, remove this assertion in the same commit so the gate keeps meaning something.');
+}
+
+// ---------------------------------------------------------------------------
+// 9b. NOTHING HERE SAYS HOW OLD ANY REAL CHILD IS. The age is a setting a family fills in on its
+//     own device. The page starts at the top of the picker's own range, which describes nobody and
+//     holds nothing back; the header shows no number until a name is saved; and no file states an
+//     age for the person using the app. Prints file names only, never the words.
+// ---------------------------------------------------------------------------
+{
+  const top = html.match(/for\(let i = \d+; i <= (\d+); i\+\+\)/)?.[1];
+  const start = html.match(/const DEF = \{name:"", age:(\d+),/)?.[1];
+  const unset = html.match(/getElementById\("kidAge"\)\.value, 10\) \|\| (\d+)/)?.[1];
+  if (top && start === top && unset === top) ok('the starting age is the top of the picker, so it describes nobody');
+  else bad('the starting age is the top of the picker', 'DEF.age or the save fallback is some other number');
+
+  const sub = html.match(/<small id="homeSub"[^>]*>([^<]*)</)?.[1];
+  if (sub !== undefined && !/\d/.test(sub)) ok('the header ships with no number in it');
+  else bad('the header ships with no number in it', 'the static homeSub line carries one, or is missing');
+
+  const n = '(?:\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)';
+  const stated = new RegExp(`\\b${n}[\\s#/*-]+years?[\\s#/*-]+old\\b|\\b(?:user|child|learner|this is for) is ${n}\\b(?! identical)`, 'i');
+  const files = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n')
+    .filter((f) => /\.(?:mjs|js|py|md|html|json|yml)$/.test(f) && existsSync(f));
+  const said = files.filter((f) => stated.test(readFileSync(f, 'utf8')));
+  if (files.length && said.length === 0) ok(`no file states an age for the person using the app (${files.length} read)`);
+  else bad('no file states an age for the person using the app', said.join(', ') || 'no files were read');
 }
 
 // ---------------------------------------------------------------------------

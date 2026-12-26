@@ -13,8 +13,8 @@
 #
 # What `scripts/ci-check.mjs` gates instead is the failure this app actually has: a hand-edit that
 # breaks an inline <script>, or an audio bank that lost or truncated clips. The second one is the
-# reason this file exists — a cut clip renders a perfect page and plays silence, the user is five
-# years old, and nothing else in the world will report it.
+# reason this file exists — a cut clip renders a perfect page and plays silence, the user is a
+# young child, and nothing else in the world will report it.
 #
 # Observed green (17 assertions) and observed red three separate ways — a clip truncated mid-file,
 # a syntax error in the app block, and an index.html appearing — locally on 2026-08-21 before this

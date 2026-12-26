@@ -4,7 +4,7 @@
 // WHY THIS EXISTS. The app's fallback voice is the browser's own speechSynthesis, which on
 // an iPad is whatever Spanish voice the device happens to have installed — often none, in
 // which case the app is silent, and when present it is the robotic compact voice. The child
-// this is for is five and pre-literate, so the audio IS the product. Pre-generated neural
+// this is for is young and pre-literate, so the audio IS the product. Pre-generated neural
 // clips make the voice identical on every device and, being embedded in the page, they work
 // with no signal at all.
 //

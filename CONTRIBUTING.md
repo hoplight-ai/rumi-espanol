@@ -23,6 +23,6 @@ toolchain regenerates strings, audio and cues, using only the node standard libr
 
 The local gates are `npm run check` and `npm run test:rumi`, and they are what CI runs on every
 push — see `.github/workflows/ci.yml`. What they catch is the failure this app actually has: a
-truncated audio clip renders a perfect page and plays silence, and the user is five years old.
+truncated audio clip renders a perfect page and plays silence, and the user is a young child.
 `npm run leak:check` also runs in CI — this is the public mirror of a private family app, and
 that gate keeps personal data from ever landing here. Run all three before every commit.

@@ -50,7 +50,7 @@ ok('no spoken string carries a name placeholder', collect(html).every((it) => !i
 /* ---- 3. placeholder expansion ---- */
 ok('{A} expands to both genders', expand('Estoy content{A}').join('|') === 'Estoy contenta|Estoy contento');
 ok('{E} expands to e', expand('Estoy trist{E}')[0] === 'Estoy triste');
-ok('{AGE} expands to the word', expand('Tengo {AGE} años')[0] === 'Tengo cinco años');
+ok('{AGE} expands to the word', expand('Tengo {AGE} años')[0] === 'Tengo diez años');
 ok('{NAME} is dropped, never voiced', expand('Me llamo {NAME}')[0].trim() === 'Me llamo');
 
 /* ---- 4. the key functions agree. THIS is the drift gate. ---- */
@@ -119,7 +119,7 @@ ok('grid rows are pinned to max-content, so tiles cannot collapse',
    gate from appearing at all rather than checking that one list omits one path. */
 {
   const gateFiles = ['middleware.js', 'middleware.ts', '_middleware.js'].filter((f) => fs.existsSync(path.join(ROOT, f)));
-  ok('no middleware file exists (the user is five — she must never meet a login screen)', gateFiles.length === 0);
+  ok('no middleware file exists (the user is a young child — she must never meet a login screen)', gateFiles.length === 0);
 
   const vercelPath = path.join(ROOT, 'vercel.json');
   const vercel = fs.existsSync(vercelPath) ? JSON.parse(fs.readFileSync(vercelPath, 'utf8')) : {};
@@ -130,7 +130,7 @@ ok('grid rows are pinned to max-content, so tiles cannot collapse',
 }
 
 /* ================= RUMI3: no reading required =================
-   The user is five and pre-literate, so every English sentence that gates an action is a
+   The user is young and pre-literate, so every English sentence that gates an action is a
    blank card to her. These assertions hold that line. The one that earns the file is the
    emoji-collision check: once the HEAR options became pictures, two options sharing a glyph
    stopped being "hard" and became UNANSWERABLE, and the shipped data really does contain
@@ -143,7 +143,7 @@ ok('grid rows are pinned to max-content, so tiles cannot collapse',
   if (src) {
     // Run the page's own function against the real corpus, with the globals it closes over.
     const make = new Function('MODULES', 'cur', 'fill', `return function buildOptions(c){${src[1]}\n}`);
-    const fillStub = (s) => String(s == null ? '' : s).replace(/\{NAME\}/g, '').replace(/\{AGE\}/g, 'cinco')
+    const fillStub = (s) => String(s == null ? '' : s).replace(/\{NAME\}/g, '').replace(/\{AGE\}/g, 'diez')
       .replace(/\{A\}/g, 'a').replace(/\{E\}/g, 'e');
     let collisions = 0, answerMissing = 0, checked = 0;
     // Deterministic across many draws: the function shuffles, so one pass proves little.
